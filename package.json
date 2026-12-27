@@ -1,0 +1,9 @@
+{
+  "name": "maison-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --check www/maison-layout.js && node tests/layout.test.mjs"
+  },
+  "version": "0.8.0"
+}
