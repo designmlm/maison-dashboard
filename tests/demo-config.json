@@ -1,0 +1,45 @@
+{
+  "type": "custom:maison-layout",
+  "title": "Maison",
+  "subtitle": "Home controls",
+  "show_clock": true,
+  "contrast": false,
+  "header_cards": [
+    {
+      "type": "markdown",
+      "content": "Morning \u00b7 Day \u00b7 Evening \u00b7 Lights off"
+    }
+  ],
+  "columns": [
+    [
+      {
+        "type": "markdown",
+        "content": "## Thermostat & weather\n\n**\u2014 \u00b0C** \u00b7 Outside \u2014 \u00b0C\n\nRoom 1 \u00b7 Room 2 \u00b7 Room 3 \u00b7 Room 4"
+      },
+      {
+        "type": "markdown",
+        "content": "## Shutters\n\nRoom A \u00b7 Room B \u00b7 Room C"
+      }
+    ],
+    [
+      {
+        "type": "markdown",
+        "content": "## Music\n\nNo media configured\n\nMusic shortcut A \u00b7 Music shortcut B"
+      },
+      {
+        "type": "markdown",
+        "content": "## Lights and controls\n\nLight A \u00b7 Light B \u00b7 Appliance"
+      }
+    ],
+    [
+      {
+        "type": "markdown",
+        "content": "## Vehicle\n\n**\u2014 %** \u00b7 \u2014 km range"
+      },
+      {
+        "type": "markdown",
+        "content": "## Server health\n\nNo server configured"
+      }
+    ]
+  ]
+}

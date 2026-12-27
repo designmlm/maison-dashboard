@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Maison layout browser smoke test</title>
+<style>body{margin:0}#fixture{max-width:100%}.mock{font:inherit;color:inherit;white-space:pre-line}</style>
+<div id="fixture"></div><pre id="result">RUNNING</pre>
+<script type="module">
+const output=document.getElementById('result');
+const assert=(ok,msg)=>{if(!ok)throw new Error(msg)};
+const wait=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+try{
+  const c=await fetch('./demo-config.json').then(r=>r.json());
+  window.loadCardHelpers=async()=>({createCardElement(config){
+    if(config.type==='fail-test')throw new Error('test card failure');
+    const card=document.createElement('div');card.className='mock';
+    card.textContent=config.content;return card;
+  }});
+  await import('../www/maison-layout.js');
+  const box=document.getElementById('fixture');
+  const el=document.createElement('maison-layout');
+  box.append(el);el.hass={test:true};el.setConfig(c);await el.ready;
+  assert(el.childrenHA.length===7,'7 children');
+  assert(el.childrenHA.every(x=>x.hass.test===true),'initial hass propagation');
+  assert(getComputedStyle(el.childrenHA[0]).getPropertyValue('--maison-accent').trim()==='#f3c36f','shared amber state');
+  assert(getComputedStyle(el.childrenHA[0]).getPropertyValue('--maison-control-on').trim()==='#d7a553','shared ON switch state');
+  assert(getComputedStyle(el.childrenHA[0]).getPropertyValue('--maison-control-off').trim()==='#8a735c','shared OFF switch state');
+  el.hass={test:2};assert(el.childrenHA.every(x=>x.hass.test===2),'updated hass propagation');
+  const grid=el.shadowRoot.querySelector('.grid');
+  const clock=el.shadowRoot.querySelector('time');assert(clock.textContent.length>0,'clock');
+  for(const [w,n] of [[1280,3],[800,2],[390,1],[320,1]]){
+    box.style.width=w+'px';box.style.maxWidth='none';await wait();
+    const tracks=getComputedStyle(grid).gridTemplateColumns.split(' ');
+    assert(tracks.length===n,'grid at '+w+': '+tracks);
+    assert(el.scrollWidth<=el.clientWidth+1,'no horizontal overflow at '+w);
+    assert(el.shadowRoot.querySelector('.grid').scrollWidth<=el.clientWidth+1,'grid overflow at '+w);
+  }
+  el.setConfig({...c,contrast:true,show_clock:false,title:'<unsafe>'});await el.ready;
+  assert(el.shadowRoot.querySelector('main').classList.contains('contrast'),'contrast');
+  assert(el.shadowRoot.querySelector('.clock').hidden,'clock hidden');
+  assert(el.shadowRoot.querySelector('h1').textContent==='<unsafe>','safe title');
+  let rejected=false;try{el.setConfig({columns:[]})}catch{rejected=true}
+  assert(rejected,'invalid configuration rejected');
+  el.setConfig({...c,columns:[[{type:'fail-test'}],...c.columns.slice(1)]});
+  await el.ready;assert(el.shadowRoot.querySelector('[role=alert]').textContent.includes('test card failure'),'isolated error');
+  assert(el.childrenHA.length===5,'other cards mount');
+  let resolve;
+  const normal=window.loadCardHelpers;
+  window.loadCardHelpers=()=>new Promise(r=>resolve=r);
+  el.setConfig(c);
+  const old=el.ready;
+  window.loadCardHelpers=normal;
+  el.setConfig(c);await el.ready;resolve(await normal());await old;
+  assert(el.childrenHA.length===7,'stale async mount ignored');
+  el.remove();assert(el.timer===null,'timer removed');
+  output.textContent='PASS: 4 responsive widths, inherited amber state tokens, child mounting, hass, updates, clock, contrast, safe text, invalid configuration, error isolation, stale mount, timer cleanup.';
+}catch(e){output.textContent='FAIL: '+e.message;console.error(e)}
+</script></html>
