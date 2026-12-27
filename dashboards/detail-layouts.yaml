@@ -1,0 +1,183 @@
+# Import into a NEW dashboard only. Examples contain no entity IDs or device actions.
+title: Maison
+views:
+  - title: Shutters
+    path: shutters
+    type: sections
+    theme: Maison
+    max_columns: 2
+    dense_section_placement: false
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedrooms
+            icon: mdi:window-shutter
+            heading_style: title
+          - type: markdown
+            content: '**Room A shutter**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Room A position**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Room B shutter**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Room B position**'
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        cards:
+          - type: heading
+            heading: Office
+            icon: mdi:window-shutter
+            heading_style: title
+          - type: markdown
+            content: '**Office shutter**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Office position**'
+            grid_options:
+              columns: 12
+              rows: auto
+  - title: Music
+    path: music
+    type: sections
+    theme: Maison
+    max_columns: 1
+    dense_section_placement: false
+    sections:
+      - type: grid
+        cards:
+          - type: markdown
+            content: |-
+              **Now playing**
+
+              No media configured
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Music shortcut**'
+            grid_options:
+              columns: 12
+              rows: auto
+  - title: Overview
+    path: overview
+    type: sections
+    theme: Maison
+    max_columns: 3
+    dense_section_placement: false
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weather
+            icon: mdi:weather-partly-cloudy
+            heading_style: title
+          - type: markdown
+            content: '**Current conditions**'
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: markdown
+            content: '**Outdoor temperature**'
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: heading
+            heading: Room temperatures
+            icon: mdi:thermometer
+            heading_style: title
+          - type: markdown
+            content: |-
+              **Room 1**
+
+              — °C
+            grid_options:
+              columns: 4
+              rows: auto
+          - type: markdown
+            content: |-
+              **Room 2**
+
+              — °C
+            grid_options:
+              columns: 4
+              rows: auto
+          - type: markdown
+            content: |-
+              **Room 3**
+
+              — °C
+            grid_options:
+              columns: 4
+              rows: auto
+      - type: grid
+        cards:
+          - type: heading
+            heading: Car
+            icon: mdi:car-electric
+            heading_style: title
+          - type: markdown
+            content: |-
+              **Battery**
+
+              — %
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: markdown
+            content: |-
+              **Range**
+
+              —
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: markdown
+            content: '**Charging status**'
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        cards:
+          - type: heading
+            heading: System
+            icon: mdi:server
+            heading_style: title
+          - type: markdown
+            content: '**CPU**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Memory**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Storage**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Availability**'
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: '**Diagnostics**'
+            grid_options:
+              columns: 12
+              rows: auto

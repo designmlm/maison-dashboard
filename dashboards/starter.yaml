@@ -1,0 +1,76 @@
+# Import into a NEW dashboard only. Examples contain no entity IDs or device actions.
+title: Maison
+views:
+  - title: Home
+    path: home
+    type: sections
+    theme: Maison
+    max_columns: 3
+    dense_section_placement: false
+    sections:
+      - type: grid
+        cards:
+          - type: clock
+            clock_size: large
+            time_format: '24'
+            date_format: full
+            no_background: true
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              ## Thermostat & weather
+
+              **— °C** · Outside — °C
+
+              Room 1 · Room 2 · Room 3 · Room 4
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              ## Shutters
+
+              Room A · Room B · Room C
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        cards:
+          - type: markdown
+            content: |-
+              ## Music
+
+              No media configured
+
+              Music shortcut A · Music shortcut B
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              ## Lights and controls
+
+              Light A · Light B · Appliance
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        cards:
+          - type: markdown
+            content: |-
+              ## Vehicle
+
+              **— %** · — km range
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: markdown
+            content: |-
+              ## Server health
+
+              No server configured
+            grid_options:
+              columns: 12
+              rows: auto

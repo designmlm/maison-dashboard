@@ -1,0 +1,51 @@
+# Import into a NEW dashboard only. Examples contain no entity IDs or device actions.
+title: Maison
+views:
+  - title: Home
+    path: home
+    theme: Maison
+    type: panel
+    cards:
+      - type: custom:maison-layout
+        title: Maison
+        subtitle: Home controls
+        show_clock: true
+        contrast: false
+        header_cards:
+          - type: markdown
+            content: Morning · Day · Evening · Lights off
+        columns:
+          - - type: markdown
+              content: |-
+                ## Thermostat & weather
+
+                **— °C** · Outside — °C
+
+                Room 1 · Room 2 · Room 3 · Room 4
+            - type: markdown
+              content: |-
+                ## Shutters
+
+                Room A · Room B · Room C
+          - - type: markdown
+              content: |-
+                ## Music
+
+                No media configured
+
+                Music shortcut A · Music shortcut B
+            - type: markdown
+              content: |-
+                ## Lights and controls
+
+                Light A · Light B · Appliance
+          - - type: markdown
+              content: |-
+                ## Vehicle
+
+                **— %** · — km range
+            - type: markdown
+              content: |-
+                ## Server health
+
+                No server configured
