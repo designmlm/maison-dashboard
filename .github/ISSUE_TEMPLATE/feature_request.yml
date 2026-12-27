@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest a visual or layout improvement.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What would this improve?
+      description: Describe your use case and screen size. Do not include private configuration or credentials.
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a problem with the theme or starter layout.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Maison version
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: viewport
+    attributes:
+      label: Device, browser and viewport
+      placeholder: "e.g. Android tablet, Chrome, 1280 × 800"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include expected behavior and steps to reproduce. Remove personal entity IDs, device names, network details and sensitive information from screenshots or YAML.
+    validations:
+      required: true
