@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison — live design preview</title>
+<style>body{margin:0;background:#9a846f}.note{font:13px system-ui;color:#fff8ea;background:#5d4736;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.note span{flex:1;min-width:180px}.note label{white-space:nowrap;display:flex;align-items:center;gap:5px}</style>
+<div class="note"><span>Maison · design demonstration with fictional data. Controls change only this preview.</span><label><input id="contrast" type="checkbox">High contrast</label></div>
+<maison-layout id="layout"></maison-layout>
+<script type="module">
+const config=await fetch('../tests/demo-config.json').then(r=>r.json());
+await import('./demo-controls.js');
+await import('../www/maison-layout.js');
+window.loadCardHelpers=async()=>({createCardElement(card){const el=document.createElement('maison-demo-card');el.setConfig(card);return el;}});
+const layout=document.getElementById('layout');
+const contrast=document.getElementById('contrast');
+function show(){layout.setConfig({...config,contrast:contrast.checked});}
+contrast.addEventListener('change',show);show();
+</script>
+</html>
