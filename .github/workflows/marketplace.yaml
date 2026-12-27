@@ -1,0 +1,13 @@
+name: Marketplace validation
+# Manual-only while this is a draft; enable push/PR after genuine HA screenshots
+# and other release prerequisites have been added.
+on: workflow_dispatch
+permissions: {}
+jobs:
+  validate-marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate theme
+        uses: hacs/action@main
+        with:
+          category: theme
