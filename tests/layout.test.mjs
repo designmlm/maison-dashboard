@@ -21,6 +21,8 @@ window.loadCardHelpers=normal;
 await import('../www/maison-layout.js');
 const Cls=registry.get('maison-layout');
 const el=new Cls();
+const Rail=registry.get('maison-scene-rail');
+assert.throws(()=>new Rail().setConfig({initial:'invalid'}),/initial/);
 const c=JSON.parse(await readFile(new URL('./demo-config.json',import.meta.url)));
 assert.throws(()=>el.setConfig({columns:[]}),/three/);
 assert.throws(()=>el.setConfig({...c,header_cards:[{}]}),/header_cards/);

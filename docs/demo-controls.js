@@ -8,7 +8,6 @@ p{font-size:13px;line-height:1.5;color:var(--secondary-text-color,#fff2df)}
 .value{font-size:clamp(29px,3vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.065em}
 .small{font-size:15px;letter-spacing:0}
 .rail{display:flex;gap:4px;align-items:center;background:var(--maison-control-rail);padding:4px;border-radius:var(--maison-control-radius);margin:10px 0}
-.header{margin:0;background:transparent;padding:0}
 button{color:inherit;border:0;background:transparent;font:inherit;font-weight:600;cursor:pointer;min-height:40px;border-radius:var(--maison-control-radius)}
 .rail button{flex:1;padding:6px;line-height:1.2;font-size:13px;overflow-wrap:anywhere}
 button[aria-pressed=true]{background:var(--maison-accent);color:var(--maison-accent-ink);text-shadow:none}
@@ -27,7 +26,6 @@ button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.switch::after{transition:none}}
 `;
 const markup={
-  header:`<div class="rail header" role="group" aria-label="Example scene"><button aria-pressed="false">Morning</button><button aria-pressed="false">Day</button><button aria-pressed="true">Evening</button><button aria-pressed="false">Lights off</button></div>`,
   'Thermostat & weather':`<h2>Thermostat &amp; weather</h2><div class="split"><div><div class="value">21.5°</div><p>Target temperature</p></div><div><div class="value" style="font-size:29px">12°</div><p>Outside · Clear</p></div></div><div class="rail" role="group" aria-label="Example climate mode"><button aria-pressed="true">Heat</button><button aria-pressed="false">Cool</button><button aria-pressed="false">Off</button></div><div class="rail" role="group" aria-label="Example fan speed"><button aria-pressed="true">Low</button><button aria-pressed="false">Medium</button><button aria-pressed="false">High</button><button aria-pressed="false">Auto</button></div><div class="levels"><div><strong>21.5°</strong><p>Living</p></div><div><strong>20.8°</strong><p>Bedroom</p></div><div><strong>21.0°</strong><p>Office</p></div><div><strong>21.2°</strong><p>Kitchen</p></div></div>`,
   Shutters:`<h2>Shutters</h2><div class="rail" role="group" aria-label="Example room"><button aria-pressed="true">Living</button><button aria-pressed="false">Bedroom</button><button aria-pressed="false">Office</button></div><div class="row"><p>Position</p><strong>100%</strong></div>`,
   Music:`<h2>Music</h2><div class="rail" role="group" aria-label="Example audio input"><button aria-pressed="false">Off</button><button aria-pressed="true">Wi-Fi</button><button aria-pressed="false">TV</button><button aria-pressed="false">Analog</button></div><div class="muted"><strong>Example album</strong><p>Example artist</p></div><p>Example player · 42% volume</p>`,
@@ -39,7 +37,7 @@ class MaisonDemoCard extends HTMLElement{
   constructor(){super();this.attachShadow({mode:'open'});}
   setConfig(config){
     const title=config.content?.split('\n')[0].replace(/^## /,'');
-    const key=config.content?.startsWith('Morning')?'header':title;
+    const key=title;
     this.shadowRoot.innerHTML='<style>'+demoCSS+'</style>'+ (markup[key]||'');
     if(!markup[key]){const p=document.createElement('p');p.textContent=config.content||'';this.shadowRoot.append(p)}
     for(const rail of this.shadowRoot.querySelectorAll('.rail')){

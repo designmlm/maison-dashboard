@@ -8,6 +8,9 @@ const wait=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)
 try{
   const c=await fetch('./demo-config.json').then(r=>r.json());
   window.loadCardHelpers=async()=>({createCardElement(config){
+    if(config.type==='custom:maison-scene-rail'){
+      const rail=document.createElement('maison-scene-rail');rail.setConfig(config);return rail;
+    }
     if(config.type==='fail-test')throw new Error('test card failure');
     const card=document.createElement('div');card.className='mock';
     card.textContent=config.content;return card;
@@ -22,10 +25,20 @@ try{
   assert(getComputedStyle(el.childrenHA[0]).getPropertyValue('--maison-control-on').trim()==='#d7a553','shared ON switch state');
   assert(getComputedStyle(el.childrenHA[0]).getPropertyValue('--maison-control-off').trim()==='#8a735c','shared OFF switch state');
   el.hass={test:2};assert(el.childrenHA.every(x=>x.hass.test===2),'updated hass propagation');
+  const rail=el.childrenHA[0],buttons=[...rail.shadowRoot.querySelectorAll('button')];
+  const selected=()=>buttons.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.value).join(',');
+  assert(buttons.length===5&&selected()==='evening','initial preset');
+  buttons[1].click();assert(selected()==='day','switch preset');
+  buttons[4].click();buttons[0].click();
+  assert(selected()==='holidays'&&buttons.slice(0,4).every(b=>b.disabled),'holiday lock');
+  buttons[4].click();assert(selected()==='day'&&buttons.every(b=>!b.disabled),'restore preset');
+  el.hass={test:3};assert(selected()==='day','local choice survives hass updates');
   const grid=el.shadowRoot.querySelector('.grid');
   const clock=el.shadowRoot.querySelector('time');assert(clock.textContent.length>0,'clock');
   for(const [w,n] of [[1280,3],[1024,3],[881,3],[880,2],[800,2],[711,2],[710,1],[390,1],[320,1]]){
     box.style.width=w+'px';box.style.maxWidth='none';await wait();
+    assert(buttons.every(b=>b.clientWidth>=44&&b.clientHeight>=44&&b.scrollWidth<=b.clientWidth+1),'scene targets '+w);
+    assert(rail.getBoundingClientRect().bottom<=grid.getBoundingClientRect().top,'rail clears cards '+w);
     const tracks=getComputedStyle(grid).gridTemplateColumns.split(' ');
     assert(tracks.length===n,'grid at '+w+': '+tracks);
     assert(el.scrollWidth<=el.clientWidth+1,'no horizontal overflow at '+w);
@@ -79,6 +92,6 @@ try{
   el.setConfig(c);await el.ready;resolve(await normal());await old;
   assert(el.childrenHA.length===7,'stale async mount ignored');
   el.remove();assert(el.timer===null,'timer removed');
-  output.textContent='PASS: 9 widths, Bento alignment, overflow, flow fallback, inherited amber state tokens, child mounting, hass, updates, clock, contrast, safe text, invalid configuration, error isolation, stale mount, timer cleanup.';
+  output.textContent='PASS: 9 widths, scene selection and touch sizing, Bento alignment, overflow, flow fallback, inherited amber state tokens, child mounting, hass, updates, clock, contrast, safe text, invalid configuration, error isolation, stale mount, timer cleanup.';
 }catch(e){output.textContent='FAIL: '+e.message;console.error(e)}
 </script></html>

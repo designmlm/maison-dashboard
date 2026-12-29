@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.2 — 2026-12-29 · early access
+
+- Add an optional [scene preview](docs/layout.md#scene-preview) with four lighting presets and a Holidays toggle. Selection stays in the card and never sends device commands.
+- Update the home icon and adapt the scene buttons to narrow screens, touch and keyboard use.
+- Keep existing header configurations working. The example uses the new rail from the same layout module. Refresh the resource with `?v=0.8.2`.
+
 ## v0.8.1 — 2026-12-29 · early access
 
 - Add optional `layout: bento` and enable it in the six-card custom dashboard example. On wide panels, Shutters and Lights stay aligned as Music expands.

@@ -2,13 +2,13 @@
   "type": "custom:maison-layout",
   "layout": "bento",
   "title": "Maison",
-  "subtitle": "Home controls",
+  "subtitle": "Scene preview",
   "show_clock": true,
   "contrast": false,
   "header_cards": [
     {
-      "type": "markdown",
-      "content": "Morning \u00b7 Day \u00b7 Evening \u00b7 Lights off"
+      "type": "custom:maison-scene-rail",
+      "initial": "evening"
     }
   ],
   "columns": [

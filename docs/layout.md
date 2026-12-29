@@ -30,6 +30,21 @@ columns:
 | `locale` | BCP 47 locale string | Browser default. |
 | `contrast` | boolean | false. Darker glass surface; browser preference can also enable it. |
 
+## Scene preview
+
+The same JavaScript module provides an optional example header. Use this inside the Maison layout, at the same level as `columns`. Keep your current header cards if they already run actions.
+
+```yaml
+subtitle: Scene preview
+header_cards:
+  - type: custom:maison-scene-rail
+    initial: evening
+```
+
+Choose `morning`, `day`, `evening` (default) or `off` for the starting selection. Tap a preset or focus it and press Enter or Space. Holidays temporarily disables the lighting choices. Press it again to restore the previous selection. The preview resets when the card is recreated or reconfigured. It has no entity bindings, persistence, service calls or scheduling. The home icon is decorative.
+
+Labels stay visible as the icons disappear on narrow rails. At 300 px of available rail space or less, the buttons wrap into two rows to maintain touch targets.
+
 ## Flow and Bento
 
 The default `flow` layout keeps each column independent. The [six-card dashboard](../dashboards/maison.yaml) sets `layout: bento` alongside `columns` on the custom card. If any column has more or fewer than two cards, or CSS subgrid is unavailable, the layout falls back to flow. Card order and the highlight on the first card stay the same.

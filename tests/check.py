@@ -34,7 +34,8 @@ assert [len(c) for c in layout["columns"]]==[2,2,2]
 assert [c[0]["content"].splitlines()[0] for c in layout["columns"]]==["## Thermostat & weather","## Music","## Vehicle"]
 assert json.loads((ROOT/"tests/demo-config.json").read_text())==layout
 allowed={"heading":{"type","heading","heading_style","icon"},"clock":{"type","clock_size","time_format","date_format","no_background","grid_options"},"markdown":{"type","content","grid_options"}}
-cards=[c for v in [main,*detail] for s in v["sections"] for c in s["cards"]]+[c for col in layout["columns"] for c in col]+layout["header_cards"]
+cards=[c for v in [main,*detail] for s in v["sections"] for c in s["cards"]]+[c for col in layout["columns"] for c in col]
+assert layout["header_cards"]==[{"type":"custom:maison-scene-rail","initial":"evening"}]
 for card in cards:
     assert card["type"] in allowed and set(card)<=allowed[card["type"]]
     if "grid_options" in card:

@@ -9,12 +9,13 @@ views:
       - type: custom:maison-layout
         layout: bento
         title: Maison
-        subtitle: Home controls
+        subtitle: Scene preview
         show_clock: true
         contrast: false
         header_cards:
-          - type: markdown
-            content: Morning · Day · Evening · Lights off
+          # Local preview only. No scenes or holiday schedules are triggered.
+          - type: custom:maison-scene-rail
+            initial: evening
         columns:
           - - type: markdown
               content: |-

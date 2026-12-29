@@ -7,7 +7,7 @@
 const config=await fetch('../tests/demo-config.json').then(r=>r.json());
 await import('./demo-controls.js');
 await import('../www/maison-layout.js');
-window.loadCardHelpers=async()=>({createCardElement(card){const el=document.createElement('maison-demo-card');el.setConfig(card);return el;}});
+window.loadCardHelpers=async()=>({createCardElement(card){const el=document.createElement(card.type==='custom:maison-scene-rail'?'maison-scene-rail':'maison-demo-card');el.setConfig(card);return el;}});
 const layout=document.getElementById('layout');
 const note=document.querySelector('.note');
 new ResizeObserver(()=>layout.style.setProperty('--header-height',note.offsetHeight+'px')).observe(note);

@@ -1,5 +1,11 @@
 # Validation and release gate
 
+## Scene preview in v0.8.2 · 2026-12-29
+
+[Home Assistant screenshot](images/scene-rail-ha.jpg) · [Previous header](images/bento-ha.jpg)
+
+In the same isolated HA setup described below, Chrome touch emulation and keyboard tests passed at 1280×800, 1024×768, 800×1024, 390×844, 320×640 and 1280×550. The test switched to Day, toggled Holidays with Enter and Space, verified that disabled presets became available again with Day restored, then selected Evening. All targets measured at least 44×44 CSS pixels. The original Markdown header still mounted on the flow dashboard. No production devices or physical tablet were used.
+
 ## Bento in Home Assistant · 2026-12-29
 
 Two separate YAML dashboards on a loopback-only Home Assistant Core 2026.12.4 instance used frontend 20261125.7 and Chrome 159.0.8154.113. Both loaded the v0.8.1 module and Maison theme. One used the unchanged v0.8.0 example to test default flow, the other used the new Bento example. All seven native Markdown cards mounted, including the header. Screenshots contain only sample content.
@@ -15,7 +21,7 @@ Two separate YAML dashboards on a loopback-only Home Assistant Core 2026.12.4 in
 ## Passed locally
 
 - Unique-key YAML parsing and structural checks for the native main view, three optional detail views and custom panel.
-- Static sample cards only, with no entities, service calls, private URLs or template executable content.
+- Static body cards and a local scene preview, with no entities, service calls, private URLs or template executable content.
 - Original theme accent, card radius and spacing, custom column order and example configuration.
 - JavaScript syntax and component logic tests with a mock DOM: 7 child cards, configuration rejection, local clock, Home Assistant state propagation, contrast, safe text, per-card failure, stale async mount and interval cleanup.
 - Font header and original OFL licence verification.

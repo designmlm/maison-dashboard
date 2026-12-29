@@ -1,6 +1,6 @@
 # Publication and roadmap
 
-Public GitHub repository: `maison-dashboard`. v0.8.1 is an early-access prerelease, licensed MIT (separate OFL font licence).
+Public GitHub repository: `maison-dashboard`. v0.8.2 is an early-access prerelease, licensed MIT (separate OFL font licence).
 
 ## Source and privacy
 
