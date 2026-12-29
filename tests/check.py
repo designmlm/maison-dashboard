@@ -28,6 +28,7 @@ assert [len(v["sections"]) for v in [main,*detail]]==[3,2,1,3]
 assert all(v["theme"]=="Maison" for v in [main,*detail,panel])
 assert panel["type"]=="panel" and len(panel["cards"])==1
 layout=panel["cards"][0]
+assert layout["layout"]=="bento"
 assert layout["type"]=="custom:maison-layout"
 assert [len(c) for c in layout["columns"]]==[2,2,2]
 assert [c[0]["content"].splitlines()[0] for c in layout["columns"]]==["## Thermostat & weather","## Music","## Vehicle"]

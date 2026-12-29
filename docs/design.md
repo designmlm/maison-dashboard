@@ -16,7 +16,7 @@ Two distinct style layers were supplied: the native Tobacco theme YAML, and the 
 
 The visual shell is extracted from the rendered arrangement, not the order of the raw dashboard inputs. Left: thermostat/weather and shutters. Center: music and lights/controls. Right: vehicle and server health. The original shared title, central scene rail and right-aligned clock are retained. The installed examples are static. The browser-only design preview uses local selectable pills and switches to demonstrate the source amber selected-state and golden ON-switch colors; none control a real device.
 
-The shell's layout uses original gradient, grain, shadow, radius, proportions, max width (1490px), responsive breakpoints (1180, 1030, 880, 710, 385px), and font. It deliberately omits the original dynamic height balancing, app launch buttons, live scene states, background picker, dialogs and all device behavior. Its child content is rendered by generic Home Assistant cards; exact feature-card typography and sizing will differ.
+The shell's layout uses original gradient, grain, shadow, radius, proportions, max width (1490px), responsive breakpoints (1180, 1030, 880, 710, 385px), and font. The six-card example uses [Bento](layout.md#flow-and-bento) for shared rows and gives the right column to Vehicle and Server. It omits conditional activity tiles, app launch buttons, live scene states, background picker, dialogs and all device behavior. Its child content is rendered by generic Home Assistant cards; exact feature-card typography and sizing will differ.
 
 ## Contrast
 

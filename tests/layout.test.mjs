@@ -25,7 +25,17 @@ const c=JSON.parse(await readFile(new URL('./demo-config.json',import.meta.url))
 assert.throws(()=>el.setConfig({columns:[]}),/three/);
 assert.throws(()=>el.setConfig({...c,header_cards:[{}]}),/header_cards/);
 assert.throws(()=>el.setConfig({...c,time_zone:'Invalid/Zone'}),RangeError);
+assert.throws(()=>el.setConfig({...c,layout:'typo'}),/flow or bento/);
+for (const layout of [undefined,'flow']) {
+  el.setConfig({...c,layout});await el.ready;
+  assert.equal(el.shadowRoot.querySelector('main').attrs.bento,false);
+}
+el.setConfig({...c,columns:[c.columns[0].concat({type:'markdown'}),...c.columns.slice(1)]});
+await el.ready;
+assert.equal(el.shadowRoot.querySelector('main').attrs.bento,false);
+assert.equal(el.childrenHA.length,8);
 el.hass={version:1};el.setConfig(c);await el.ready;
+assert.equal(el.shadowRoot.querySelector('main').attrs.bento,true);
 assert.equal(el.childrenHA.length,7);
 assert.deepEqual(el.shadowRoot.querySelector('.grid').nodes.map(x=>x.nodes.length),[2,2,2]);
 assert(el.childrenHA.every(x=>x.hass.version===1));

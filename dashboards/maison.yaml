@@ -7,6 +7,7 @@ views:
     type: panel
     cards:
       - type: custom:maison-layout
+        layout: bento
         title: Maison
         subtitle: Home controls
         show_clock: true

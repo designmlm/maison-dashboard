@@ -21,6 +21,7 @@ columns:
 | Key | Type | Default / behavior |
 | --- | --- | --- |
 | `columns` | list of exactly 3 nonempty lists | Required. Each child is a standard HA card configuration with a `type`. |
+| `layout` | `flow` or `bento` | Defaults to `flow`. Bento requires two cards in each column. |
 | `title` | string | Maison |
 | `subtitle` | string | Home controls |
 | `header_cards` | list of card configs | Empty. Optional central header content. |
@@ -29,7 +30,19 @@ columns:
 | `locale` | BCP 47 locale string | Browser default. |
 | `contrast` | boolean | false. Darker glass surface; browser preference can also enable it. |
 
-The reusable shell renders columns in source order. The first card in the left column receives a highlight surface. At container widths up to 880px it uses two columns with the third group moved below; at 710px and under all cards stack, retaining reading order. Natural card heights, rather than forced row sizes, accommodate content. The header rail is optional. No fixed installation location, device names, network calls to external sites, or service calls are built in.
+## Flow and Bento
+
+The default `flow` layout keeps each column independent. The [six-card dashboard](../dashboards/maison.yaml) sets `layout: bento` alongside `columns` on the custom card. If any column has more or fewer than two cards, or CSS subgrid is unavailable, the layout falls back to flow. Card order and the highlight on the first card stay the same.
+
+| Available panel width | Bento behavior |
+| --- | --- |
+| Above 880 px | Climate and Music share 65% of the row space. Shutters and Lights share 35%. Vehicle and Server split the full right column 1.15 to 1. Long content scrolls inside its tile. |
+| Above 710 through 880 px | The first two columns share natural-height rows. Vehicle and Server sit side by side below them. |
+| 710 px or less | A single stack follows the YAML order. |
+
+Widths refer to the layout container. Opening the HA sidebar can change the number of columns. On wide panels the shell subtracts the HA header height and vertical padding from the viewport, with a 680 px minimum for the inner wrapper. Short screens and tall headers can require page scrolling. Use `layout: flow` if individual cards need unrestricted height.
+
+The header rail is optional. No fixed installation location, device names, network calls to external sites, or service calls are built in.
 
 Children receive the Home Assistant `hass` object and are created through `window.loadCardHelpers()`. User-supplied child cards can perform their normal actions; the included examples are static and do not. Other custom card resources must be installed separately, and compatibility with their styling and sizing must be tested. The shell's own error display uses text, not injected markup. Some HA card helpers can return their own error cards, which are passed through as normal.
 

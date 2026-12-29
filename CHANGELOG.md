@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.1 — 2026-12-29 · early access
+
+- Add optional `layout: bento` and enable it in the six-card custom dashboard example. On wide panels, Shutters and Lights stay aligned as Music expands.
+- Fit the grid below the header, scroll long tiles independently, align tablet rows and preserve phone reading order.
+- Keep flow as the default for existing dashboards and the fallback for other card counts. The native starter and theme are unchanged.
+- Add layout regression tests and [Home Assistant comparison screenshots](docs/validation.md). Update the module resource to `?v=0.8.1` when upgrading.
+
 ## v0.8.0 — 2026-12-27 · early access
 
 - Official name: Maison; package and resource names unified.

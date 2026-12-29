@@ -5,5 +5,5 @@
   "scripts": {
     "test": "node --check www/maison-layout.js && node tests/layout.test.mjs"
   },
-  "version": "0.8.0"
+  "version": "0.8.1"
 }

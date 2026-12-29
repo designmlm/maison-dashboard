@@ -24,13 +24,43 @@ try{
   el.hass={test:2};assert(el.childrenHA.every(x=>x.hass.test===2),'updated hass propagation');
   const grid=el.shadowRoot.querySelector('.grid');
   const clock=el.shadowRoot.querySelector('time');assert(clock.textContent.length>0,'clock');
-  for(const [w,n] of [[1280,3],[800,2],[390,1],[320,1]]){
+  for(const [w,n] of [[1280,3],[1024,3],[881,3],[880,2],[800,2],[711,2],[710,1],[390,1],[320,1]]){
     box.style.width=w+'px';box.style.maxWidth='none';await wait();
     const tracks=getComputedStyle(grid).gridTemplateColumns.split(' ');
     assert(tracks.length===n,'grid at '+w+': '+tracks);
     assert(el.scrollWidth<=el.clientWidth+1,'no horizontal overflow at '+w);
     assert(el.shadowRoot.querySelector('.grid').scrollWidth<=el.clientWidth+1,'grid overflow at '+w);
+    const tiles=[...grid.querySelectorAll('article')];
+    const rect=i=>tiles[i].getBoundingClientRect();
+    const near=(a,b)=>Math.abs(a-b)<=1;
+    if(n===1){
+      assert(tiles.every((_,i)=>!i||rect(i).top>=rect(i-1).bottom),'phone order '+w);
+      continue;
+    }
+    const before=rect(1).top;
+    assert(near(before,rect(3).top),'paired lower row '+w);
+    if(n===2)assert(rect(4).top>=rect(3).bottom && near(rect(4).top,rect(5).top),'systems below '+w);
+    const music=tiles[2].firstElementChild,original=music.textContent;
+    music.textContent='longtitle'.repeat(60)+'\n'+'Track details\n'.repeat(80);
+    await wait();
+    assert(near(rect(1).top,rect(3).top),'expanded alignment '+w);
+    if(n===3){
+      assert(near(rect(0).height*7/13,rect(1).height),'65/35 rows '+w);
+      assert(near(before,rect(1).top),'stable lower row '+w);
+      assert(near(rect(5).bottom,rect(1).bottom),'right column fills height '+w);
+      tiles[2].scrollTop=100;
+      assert(tiles[2].scrollTop>0 && tiles[2].scrollWidth<=tiles[2].clientWidth+1,'tile scroll '+w);
+    }
+    music.textContent=original;
   }
+  box.style.width='1280px';
+  el.setConfig({...c,header_cards:[{type:'markdown',content:'Wrapped header\n'.repeat(25)}]});
+  await el.ready;
+  const bounds=selector=>el.shadowRoot.querySelector(selector).getBoundingClientRect();
+  assert(bounds('.grid').top>=bounds('header').bottom,'header clears grid');
+  assert(bounds('main').bottom>=bounds('.grid').bottom,'background covers tall header');
+  el.setConfig({...c,layout:undefined});await el.ready;
+  assert(getComputedStyle(el.shadowRoot.querySelector('.col')).display==='flex','default flow');
   el.setConfig({...c,contrast:true,show_clock:false,title:'<unsafe>'});await el.ready;
   assert(el.shadowRoot.querySelector('main').classList.contains('contrast'),'contrast');
   assert(el.shadowRoot.querySelector('.clock').hidden,'clock hidden');
@@ -49,6 +79,6 @@ try{
   el.setConfig(c);await el.ready;resolve(await normal());await old;
   assert(el.childrenHA.length===7,'stale async mount ignored');
   el.remove();assert(el.timer===null,'timer removed');
-  output.textContent='PASS: 4 responsive widths, inherited amber state tokens, child mounting, hass, updates, clock, contrast, safe text, invalid configuration, error isolation, stale mount, timer cleanup.';
+  output.textContent='PASS: 9 widths, Bento alignment, overflow, flow fallback, inherited amber state tokens, child mounting, hass, updates, clock, contrast, safe text, invalid configuration, error isolation, stale mount, timer cleanup.';
 }catch(e){output.textContent='FAIL: '+e.message;console.error(e)}
 </script></html>

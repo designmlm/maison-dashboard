@@ -9,6 +9,8 @@ await import('./demo-controls.js');
 await import('../www/maison-layout.js');
 window.loadCardHelpers=async()=>({createCardElement(card){const el=document.createElement('maison-demo-card');el.setConfig(card);return el;}});
 const layout=document.getElementById('layout');
+const note=document.querySelector('.note');
+new ResizeObserver(()=>layout.style.setProperty('--header-height',note.offsetHeight+'px')).observe(note);
 const contrast=document.getElementById('contrast');
 function show(){layout.setConfig({...config,contrast:contrast.checked});}
 contrast.addEventListener('change',show);show();

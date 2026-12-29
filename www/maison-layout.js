@@ -58,6 +58,23 @@ main.contrast .header-slot{background:#5d4736}
 @container(max-width:710px){.grid,.col:last-child{grid-template-columns:1fr}main{padding:10px;font-size:13px}.brand{gap:6px}.brandmark{width:39px;height:39px}h1,time{font-size:26px}.clock p{font-size:12px}}
 @container(max-width:385px){main{--pad:10px;font-size:12px}}
 @container(min-width:1181px){main{padding-block:12px 34px}.col:first-child{gap:16px}}
+/* Pair the first two columns without changing DOM or keyboard order. */
+@supports (grid-template-rows:subgrid){
+ @container (width > 710px){
+  .bento .grid{align-items:stretch}
+  .bento .col:nth-child(-n+2){display:grid;grid-row:1/3;grid-template-rows:subgrid;gap:var(--gap)}
+  .bento article{overflow-wrap:anywhere}
+ }
+ @container (width > 880px){
+  main.bento{padding-block:12px;min-height:0;justify-content:start}
+  .bento .wrap{display:flex;flex-direction:column;min-height:max(680px,calc(100dvh - var(--header-height,0px) - 24px))}
+  .bento header{flex:none;margin-bottom:var(--gap)}
+  .bento .grid{flex:1 0 480px;min-height:0;grid-template-rows:minmax(0,13fr) minmax(0,7fr)}
+  .bento .col{min-height:0}
+  .bento .col:last-child{display:grid;grid-row:1/3;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+  .bento article{min-height:0;overflow:auto;scrollbar-width:thin}
+ }
+}
 `;
 const fontURL = new URL('./dm-sans.woff2', import.meta.url);
 if (typeof FontFace === 'function' && document.fonts) {
@@ -79,6 +96,9 @@ class MaisonLayout extends HTMLElement {
     }
     if (config.header_cards !== undefined && (!Array.isArray(config.header_cards) ||
         config.header_cards.some(x=>!x || typeof x.type!=='string'))) throw new Error('header_cards must be an array of card configurations.');
+    if (config.layout !== undefined && !['flow','bento'].includes(config.layout)) {
+      throw new Error('Maison layout must be flow or bento.');
+    }
     const tz = config.time_zone;
     new Intl.DateTimeFormat(config.locale||undefined,tz===undefined?{}:{timeZone:tz}).format();
     this.config = config;
@@ -90,6 +110,8 @@ class MaisonLayout extends HTMLElement {
     this.shadowRoot.innerHTML = `<style>${CSS}</style><main><div class="wrap"><header><div class="brand"><div class="brandmark" aria-hidden="true">⌂</div><div><h1></h1><p></p></div></div><div class="header-slot"></div><div class="clock"><time></time><p></p></div></header><div class="grid"></div></div></main>`;
     const q=s=>this.shadowRoot.querySelector(s);
     q('main').classList.toggle('contrast',this.config.contrast===true);
+    const bento=this.config.layout==='bento' && this.config.columns.every(cards=>cards.length===2);
+    q('main').classList.toggle('bento',bento);
     q('h1').textContent=this.config.title ?? 'Maison';
     q('.brand p').textContent=this.config.subtitle ?? 'Home controls';
     q('.clock').hidden=this.config.show_clock===false;
